@@ -46,7 +46,7 @@ jobs:
           configFilePath: gitversion.yml
 
       - name: Build and Release Go Binary
-        uses: michielvha/goreleaser-action@a86fcdf453812a9d69b85208c0cb6a1e73f136b8 # v1
+        uses: michielvha/goreleaser-action@8359f1fa49b31930efd8ef2cc26ab4ff08974240 # v2.0.3
         with:
           github-token: ${{ github.token }}
           pgp-private-key: ${{ secrets.PGP_PRIVATE_KEY }}
