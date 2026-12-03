@@ -7,13 +7,15 @@ import (
 
 // FileDiff represents the changes to a single file in a unified diff.
 type FileDiff struct {
-	Path       string
-	AddedLines []string
+	Path         string
+	AddedLines   []string
 	RemovedLines []string
 }
 
-var diffFileHeader = regexp.MustCompile(`^diff --git a/(.+) b/(.+)$`)
-var diffHunkHeader = regexp.MustCompile(`^@@ .+ @@`)
+var (
+	diffFileHeader = regexp.MustCompile(`^diff --git a/(.+) b/(.+)$`)
+	diffHunkHeader = regexp.MustCompile(`^@@ .+ @@`)
+)
 
 // ParseUnifiedDiff parses a unified diff string into per-file diffs.
 func ParseUnifiedDiff(diff string) []FileDiff {

@@ -79,8 +79,7 @@ func extractResult(msg *anthropic.Message, changes []ComponentChange, guardLevel
 	var textParts []string
 
 	for _, block := range msg.Content {
-		switch block.Type {
-		case "text":
+		if block.Type == "text" {
 			tb := block.AsText()
 			textParts = append(textParts, tb.Text)
 		}
