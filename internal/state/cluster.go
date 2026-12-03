@@ -52,7 +52,7 @@ func kubectlBaseArgs(cfg *config.Config) []string {
 }
 
 func getK8sVersion(ctx context.Context, baseArgs []string) (string, error) {
-	args := append(baseArgs, "version", "--short")
+	args := append(append([]string(nil), baseArgs...), "version", "--short")
 	out, err := exec.CommandContext(ctx, "kubectl", args...).CombinedOutput()
 	if err != nil {
 		return "", fmt.Errorf("kubectl version: %w", err)

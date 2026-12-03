@@ -15,20 +15,30 @@ func WriteStdout(w io.Writer, result *analyst.AnalysisResult) error {
 		return err
 	}
 
-	fmt.Fprintf(w, "🛡️ Upgrade Guard — Risk Assessment (level: %s)\n", result.GuardLevel)
-	fmt.Fprintln(w, strings.Repeat("=", 60))
+	if _, err := fmt.Fprintf(w, "🛡️ Upgrade Guard — Risk Assessment (level: %s)\n", result.GuardLevel); err != nil {
+		return err
+	}
+	if _, err := fmt.Fprintln(w, strings.Repeat("=", 60)); err != nil {
+		return err
+	}
 
 	for _, a := range result.Assessments {
 		riskIcon := riskIcon(a.Risk)
-		fmt.Fprintf(w, "\n%s %s  %s → %s  %s %s\n",
+		if _, err := fmt.Fprintf(w, "\n%s %s  %s → %s  %s %s\n",
 			riskIcon, a.Component.Name,
 			a.Component.FromVersion, a.Component.ToVersion,
-			strings.ToUpper(string(a.Risk)), "RISK")
-		fmt.Fprintln(w, strings.Repeat("-", 40))
+			strings.ToUpper(string(a.Risk)), "RISK"); err != nil {
+			return err
+		}
+		if _, err := fmt.Fprintln(w, strings.Repeat("-", 40)); err != nil {
+			return err
+		}
+		text := a.Summary
 		if a.Markdown != "" {
-			fmt.Fprintln(w, a.Markdown)
-		} else {
-			fmt.Fprintln(w, a.Summary)
+			text = a.Markdown
+		}
+		if _, err := fmt.Fprintln(w, text); err != nil {
+			return err
 		}
 	}
 

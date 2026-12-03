@@ -85,7 +85,7 @@ func findExistingADOThread(cfg ADOConfig) (int, int, error) {
 	if err != nil {
 		return 0, 0, err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 
 	if resp.StatusCode != http.StatusOK {
 		return 0, 0, fmt.Errorf("ADO API returned status %d", resp.StatusCode)
@@ -125,7 +125,7 @@ func createADOThread(cfg ADOConfig, body string) error {
 	if err != nil {
 		return fmt.Errorf("creating ADO thread: %w", err)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 
 	if resp.StatusCode != http.StatusOK && resp.StatusCode != http.StatusCreated {
 		respBody, _ := io.ReadAll(resp.Body)
@@ -147,7 +147,7 @@ func updateADOComment(cfg ADOConfig, threadID, commentID int, body string) error
 	if err != nil {
 		return fmt.Errorf("updating ADO comment: %w", err)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 
 	if resp.StatusCode != http.StatusOK {
 		respBody, _ := io.ReadAll(resp.Body)

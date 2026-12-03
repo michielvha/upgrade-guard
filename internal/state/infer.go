@@ -54,7 +54,6 @@ func InferFromRepo(repoRoot string) (*analyst.PlatformState, error) {
 
 		return nil
 	})
-
 	if err != nil {
 		return state, err
 	}
